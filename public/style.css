@@ -1,0 +1,55 @@
+:root { --ink:#000; --skin:#eec39a; --mouth:#ac3232; --wall:#cfe3ea; --paper:#fff; color-scheme:light; }
+* { box-sizing:border-box; }
+body { margin:0; height:100dvh; background:var(--wall); color:var(--ink); font:18px/1.45 "Trebuchet MS","Segoe UI",sans-serif; }
+main { height:100%; max-width:1200px; margin:auto; padding:24px; display:grid; grid-template-columns:minmax(260px,5fr) 7fr; gap:16px; }
+.stage { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:0; }
+canvas { max-width:100%; min-height:0; flex:0 1 640px; object-fit:contain; }
+.talk { display:flex; flex-direction:column; min-height:0; gap:14px; }
+header { display:flex; align-items:center; gap:10px; }
+h1 { margin:0 auto 0 0; font-size:28px; line-height:1; }
+button { font:inherit; font-size:16px; font-weight:700; color:var(--ink); background:var(--paper); border:3px solid var(--ink); border-radius:12px 9px 13px 8px; padding:7px 14px; cursor:pointer; }
+button:hover, button[aria-pressed=true] { background:var(--skin); }
+button:disabled { opacity:.5; cursor:default; }
+:focus-visible { outline:3px solid var(--mouth); outline-offset:3px; }
+#log { flex:1; min-height:0; overflow-y:auto; display:flex; flex-direction:column; gap:14px; padding:4px 6px 4px 26px; }
+#log > :first-child { margin-top:auto; }
+.msg { flex:none; max-width:85%; padding:12px 16px; border:4px solid var(--ink); white-space:pre-wrap; overflow-wrap:anywhere; }
+.john { align-self:flex-start; background:var(--paper); border-radius:20px 24px 18px 22px; position:relative; min-width:64px; min-height:58px; }
+.john:last-child::before, .john:last-child::after { content:""; position:absolute; border:solid transparent; border-left:0; }
+.john:last-child::before { left:-24px; bottom:14px; border-width:11px 22px 11px 0; border-right-color:var(--ink); }
+.john:last-child::after { left:-13px; bottom:18px; border-width:7px 14px 7px 0; border-right-color:var(--paper); }
+.me { align-self:flex-end; background:var(--skin); border-radius:22px 18px 24px 19px; }
+.oops { color:var(--mouth); font-weight:700; }
+.note { padding:0 4px; border:0; font-size:14px; max-width:100%; }
+.card { align-self:stretch; flex:none; background:var(--paper); border:4px solid var(--mouth); border-radius:18px 22px 17px 20px; padding:14px 16px; }
+.card h2 { margin:0 0 8px; font-size:18px; }
+.card p { margin:8px 0 4px; }
+.card pre { margin:0; padding:10px 12px; max-height:220px; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; background:#eef5f8; border-radius:8px; font:15px/1.4 Consolas,monospace; }
+.card .before { background:#f8e4e4; }
+.card .after { background:#e5f2e2; }
+.card .warn { color:var(--mouth); font-weight:700; }
+.row { display:flex; gap:10px; margin-top:12px; }
+.row .allow { background:var(--skin); }
+.settled { border-color:var(--ink); }
+dialog { width:min(560px,calc(100vw - 32px)); max-height:80dvh; padding:18px; color:var(--ink); background:var(--wall); border:4px solid var(--ink); border-radius:22px 18px 24px 19px; }
+dialog[open] { display:flex; flex-direction:column; gap:14px; }
+dialog::backdrop { background:rgb(0 0 0 / .4); }
+dialog h2 { margin:0 auto 0 0; font-size:22px; }
+#chats-list { overflow-y:auto; display:flex; flex-direction:column; gap:10px; padding:4px; }
+#chats-list button { flex:none; display:flex; flex-direction:column; gap:2px; text-align:left; overflow-wrap:anywhere; }
+#chats-list button[aria-current] { background:var(--skin); }
+#chats-list span { font-size:14px; font-weight:400; }
+form { display:flex; gap:10px; align-items:flex-end; }
+textarea { flex:1; min-width:0; font:inherit; color:inherit; resize:none; max-height:160px; padding:11px 14px; border:4px solid var(--ink); border-radius:16px 13px 17px 12px; background:var(--paper); }
+#send { padding:12px 20px; border-width:4px; background:var(--mouth); color:#fff; }
+#send:hover:not(:disabled) { background:#8d2525; }
+details { width:100%; text-align:center; }
+summary { cursor:pointer; font-weight:700; padding:6px; }
+#faces { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; }
+#faces button { font-size:14px; padding:4px 9px; }
+@media (max-width:760px) {
+  main { grid-template-columns:minmax(0,1fr); grid-template-rows:34dvh minmax(0,1fr); padding:12px; gap:8px; }
+  details { display:none; }
+  #log { padding-left:4px; }
+  .john:last-child::before, .john:last-child::after { display:none; }
+}

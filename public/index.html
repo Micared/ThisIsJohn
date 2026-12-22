@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>John</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="stage">
+    <canvas id="john" width="375" height="490" role="img" aria-label="John, idle"></canvas>
+    <details>
+      <summary>Expressions</summary>
+      <div id="faces"></div>
+    </details>
+  </section>
+  <section class="talk">
+    <header>
+      <h1>John</h1>
+      <button id="voice" type="button" aria-pressed="false">Voice off</button>
+      <button id="past" type="button">Chats</button>
+      <button id="fresh" type="button">New chat</button>
+    </header>
+    <div id="log" role="log" aria-live="polite" tabindex="0"></div>
+    <form id="form">
+      <textarea id="input" rows="1" placeholder="Say something to John" aria-label="Message to John" autofocus></textarea>
+      <button id="send">Send</button>
+    </form>
+  </section>
+</main>
+<dialog id="chats" aria-labelledby="chats-title">
+  <header><h2 id="chats-title">Your chats</h2><button id="chats-close" type="button">Close</button></header>
+  <div id="chats-list"></div>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
